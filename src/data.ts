@@ -100,7 +100,25 @@ export const roadmap = [
   { phase: "Phase 4 — Continuous assurance", when: "Ongoing", scope: "Release attestations, supply-chain integrations, portfolio reporting", exit: "Provenance built into release governance", deliverables: ["Signed release attestations", "Portfolio compliance dashboards", "Continuous corpus refresh"] },
 ];
 
-export const gates = ["G1 Product scope", "G2 Detection quality", "G3 Evidence integrity", "G4 Security & privacy", "G5 Legal governance", "G6 Operations", "G7 Release control", "G8 Pilot acceptance"];
+export const gates = [
+  { name: "G1 · Product scope", evidence: "Approved requirements, roles, policies and supported integrations", owner: "Product + customer sponsor" },
+  { name: "G2 · Detection quality", evidence: "Benchmark report, known limitations, precision/recall by category", owner: "Engineering + OSPO" },
+  { name: "G3 · Evidence integrity", evidence: "Reproducible scans, hash/source validation and export test", owner: "Verification / QA" },
+  { name: "G4 · Security & privacy", evidence: "Threat model, penetration test, retention/deletion test, tenant isolation", owner: "Security + privacy" },
+  { name: "G5 · Legal governance", evidence: "Counsel-approved terminology, escalation process and disclaimer", owner: "Legal / IP counsel" },
+  { name: "G6 · Operations", evidence: "SLOs, monitoring, incident runbooks, backup/restore and support model", owner: "SRE / platform" },
+  { name: "G7 · Release control", evidence: "Policy gate and exception workflow tested with audit trail", owner: "Release governance" },
+  { name: "G8 · Pilot acceptance", evidence: "Developer adoption, reviewer feedback, alert burden and business outcome baseline", owner: "Customer steering group" },
+];
+
+export const lineageDetails = [
+  { node: "AI session", kind: "Explicit when captured", text: "Provider, model/version, session/request ID, prompt hash/reference and timestamp — captured where the tool permits. Missing fields are marked missing, never invented (FR-02)." },
+  { node: "Generated snippet", kind: "Explicit link", text: "Accepted output is hashed and ranged (file + line span + blob hash), so later edits can be diffed against the original generation (FR-03/FR-04)." },
+  { node: "Developer edit", kind: "Explicit / estimated", text: "Refactors, copies and merges become lineage edges with a stated relation and confidence. Inferred links are labelled estimated, with the evidence shown." },
+  { node: "Commit", kind: "Explicit link", text: "Commit SHA and author identity anchor the fragment in repository history; parent snippets preserve transformation evidence." },
+  { node: "Pull request", kind: "Explicit link", text: "PR scans reuse unchanged-file fingerprints for incremental checks inside the P95 < 5 min pilot target, with coverage gaps surfaced — never silently passed." },
+  { node: "Release", kind: "Attestation", text: "The final evidence packet and provenance attestation attach to the release record; the gate decision, policy version and exceptions stay reproducible." },
+];
 
 export const lifecycle = ["Detected", "Evidence Enriched", "Challenged", "Verified / Evidence Gap", "Risk Classified", "Assigned", "In Review", "Remediate · Attribute · License Review · False Positive · Exception", "Approved / Rejected / Rescan", "Release Gate Evaluated", "Closed & Audited"];
 
